@@ -1,0 +1,218 @@
+.cta-section {
+  padding: var(--spacing-3xl) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section__background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.cta-section__gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-background-dark) 100%);
+}
+
+.cta-section__circles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.2) 0%, transparent 70%);
+  animation: float 6s ease-in-out infinite;
+}
+
+.circle--1 {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  right: -50px;
+}
+
+.circle--2 {
+  width: 200px;
+  height: 200px;
+  bottom: -50px;
+  left: 10%;
+  animation-delay: 2s;
+  animation-duration: 8s;
+}
+
+.circle--3 {
+  width: 150px;
+  height: 150px;
+  top: 50%;
+  left: -50px;
+  animation-delay: 4s;
+  animation-duration: 7s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1);
+  }
+}
+
+.cta-section__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: white;
+}
+
+.cta-section__title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.2;
+  margin-bottom: var(--spacing-lg);
+  color: white;
+}
+
+.cta-section__title-highlight {
+  display: block;
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-top: var(--spacing-xs);
+}
+
+.cta-section__text {
+  margin-bottom: var(--spacing-xl);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-section__text p {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: var(--spacing-md);
+}
+
+.cta-section__question {
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  margin-top: var(--spacing-lg);
+}
+
+.cta-section__question strong {
+  color: white;
+  display: block;
+  margin-top: var(--spacing-xs);
+  font-weight: 700;
+}
+
+.cta-section__button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  background: white;
+  color: var(--color-primary);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  box-shadow: var(--shadow-xl);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section__button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.cta-section__button:hover::before {
+  left: 100%;
+}
+
+.cta-section__button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(255, 255, 255, 0.3);
+}
+
+.cta-section__button:active {
+  transform: translateY(-2px);
+}
+
+.cta-section__button-icon {
+  font-size: 1.5rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+}
+
+.cta-section__button-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.cta-section__button-text {
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  font-weight: 700;
+}
+
+.cta-section__button-subtext {
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+  font-weight: 400;
+  color: var(--color-text-light);
+}
+
+.cta-section__button-arrow {
+  font-size: 1.2rem;
+  color: var(--color-secondary);
+  transition: transform var(--transition-base);
+}
+
+.cta-section__button:hover .cta-section__button-arrow {
+  transform: translateX(5px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cta-section {
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .cta-section__button {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--spacing-sm);
+  }
+
+  .cta-section__button-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .cta-section__button-arrow {
+    display: none;
+  }
+}
