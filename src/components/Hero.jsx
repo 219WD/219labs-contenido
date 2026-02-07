@@ -2,54 +2,44 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import LiquidEther from './LiquidEther.jsx'
 import './Hero.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const Hero = () => {
   const heroRef = useRef(null)
-  const titleRef = useRef(null)
-  const subtitleRef = useRef(null)
+  const contentRef = useRef(null)
   const ctaRef = useRef(null)
-  const mouseRef = useRef({ x: 0, y: 0 })
   const [isHovered, setIsHovered] = useState(false)
 
   useEffect(() => {
     if (typeof window === 'undefined') return
 
     const ctx = gsap.context(() => {
-      // Entrada principal con stagger mejorado
       const tl = gsap.timeline({ 
         defaults: { ease: 'power4.out' },
-        delay: 0.3
+        delay: 0.5
       })
 
-      // Animación de título con efecto wave
+      // Animación del título principal
       tl.fromTo(
-        titleRef.current.querySelectorAll('.hero__title-line'),
+        '.hero__main-title',
         { 
           opacity: 0, 
-          y: 100,
-          rotateX: -90,
-          transformOrigin: 'top center'
+          y: 60,
+          scale: 0.95
         },
         { 
           opacity: 1, 
           y: 0,
-          rotateX: 0,
-          duration: 1.2, 
-          stagger: 0.15,
-          ease: 'back.out(1.7)'
+          scale: 1,
+          duration: 1.2,
+          ease: 'power3.out'
         }
       )
       .fromTo(
-        '.hero__subtitle-hook',
-        { opacity: 0, y: 30, scale: 0.9 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.8 },
-        '-=0.6'
-      )
-      .fromTo(
-        '.hero__subtitle-text',
+        '.hero__headline',
         { 
           opacity: 0, 
           y: 40,
@@ -59,36 +49,50 @@ const Hero = () => {
           opacity: 1, 
           y: 0,
           filter: 'blur(0px)',
-          duration: 1, 
-          stagger: 0.2,
+          duration: 1,
           ease: 'power3.out'
         },
-        '-=0.4'
+        '-=0.6'
+      )
+      .fromTo(
+        '.hero__column',
+        { 
+          opacity: 0, 
+          y: 50,
+          scale: 0.98
+        },
+        { 
+          opacity: 1, 
+          y: 0,
+          scale: 1,
+          duration: 1,
+          stagger: 0.15,
+          ease: 'power3.out'
+        },
+        '-=0.5'
       )
       .fromTo(
         '.hero__simple',
         { 
           opacity: 0, 
           y: 60,
-          scale: 0.9,
-          rotateX: -15
+          scale: 0.95
         },
         { 
           opacity: 1, 
           y: 0,
           scale: 1,
-          rotateX: 0,
           duration: 1,
           ease: 'back.out(1.4)'
         },
-        '-=0.5'
+        '-=0.4'
       )
       .fromTo(
         ctaRef.current,
         { 
           opacity: 0, 
           y: 40,
-          scale: 0.8
+          scale: 0.9
         },
         { 
           opacity: 1, 
@@ -97,143 +101,104 @@ const Hero = () => {
           duration: 0.9,
           ease: 'back.out(1.5)'
         },
-        '-=0.4'
+        '-=0.3'
       )
       .fromTo(
         '.hero__proof-item',
         { 
           opacity: 0, 
-          x: -40,
-          rotateY: -45
+          x: -30
         },
         { 
           opacity: 1, 
           x: 0,
-          rotateY: 0,
           duration: 0.7, 
           stagger: 0.12,
           ease: 'back.out(1.2)'
         },
-        '-=0.5'
+        '-=0.4'
       )
-
-      // Animación de partículas
-      gsap.to('.hero__particle', {
-        y: 'random(-100, 100)',
-        x: 'random(-100, 100)',
-        duration: 'random(3, 5)',
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        stagger: {
-          amount: 2,
-          from: 'random'
-        }
-      })
-
-      // Parallax suave en scroll
-      gsap.to('.hero__gradient', {
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1
-        },
-        y: 200,
-        opacity: 0.5
-      })
 
     }, heroRef)
 
-    // Mouse movement parallax
-    const handleMouseMove = (e) => {
-      mouseRef.current = {
-        x: (e.clientX / window.innerWidth - 0.5) * 20,
-        y: (e.clientY / window.innerHeight - 0.5) * 20
-      }
-
-      gsap.to('.hero__title-line--highlight', {
-        x: mouseRef.current.x * 0.5,
-        y: mouseRef.current.y * 0.5,
-        duration: 0.5,
-        ease: 'power2.out'
-      })
-
-      gsap.to('.hero__simple', {
-        rotateY: mouseRef.current.x * 0.3,
-        rotateX: -mouseRef.current.y * 0.3,
-        duration: 0.5,
-        ease: 'power2.out'
-      })
-    }
-
-    window.addEventListener('mousemove', handleMouseMove)
-
     return () => {
       ctx.revert()
-      window.removeEventListener('mousemove', handleMouseMove)
     }
   }, [])
 
+  // Función para generar el enlace de WhatsApp
+  const getWhatsAppLink = () => {
+    const message = "Quiero agendar una consultoria gratuita";
+    const encodedMessage = encodeURIComponent(message);
+    return `https://api.whatsapp.com/send/?phone=5493816671884&text=${encodedMessage}&type=phone_number&app_absent=0`;
+  };
+
   return (
     <section className="hero" ref={heroRef}>
-      {/* Background mejorado */}
-      <div className="hero__background">
-        <div className="hero__gradient"></div>
-        <div className="hero__gradient-orb hero__gradient-orb--1"></div>
-        <div className="hero__gradient-orb hero__gradient-orb--2"></div>
-        <div className="hero__gradient-orb hero__gradient-orb--3"></div>
-        <div className="hero__pattern"></div>
-        <div className="hero__noise"></div>
-        
-        {/* Partículas flotantes */}
-        {[...Array(15)].map((_, i) => (
-          <div 
-            key={i} 
-            className="hero__particle"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`
-            }}
-          ></div>
-        ))}
+      {/* LiquidEther Background */}
+      <div className="hero__liquid-background">
+        <LiquidEther
+          colors={['#F7931E', '#FF6B35', '#F7931E']}
+          mouseForce={20}
+          cursorSize={100}
+          isViscous
+          viscous={30}
+          iterationsViscous={32}
+          iterationsPoisson={32}
+          resolution={0.5}
+          isBounce={false}
+          autoDemo
+          autoSpeed={0.5}
+          autoIntensity={2.2}
+          takeoverDuration={0.25}
+          autoResumeDelay={3000}
+          autoRampDuration={0.6}
+        />
       </div>
 
+      {/* Overlay gradient para mejorar legibilidad */}
+      <div className="hero__overlay"></div>
+
       <div className="container">
-        <div className="hero__content">
-          {/* Títulos */}
-          <div className="hero__titles" ref={titleRef}>
-            <h1 className="hero__title">
-              <span className="hero__title-line">Tu empresa puede</span>
-              <span className="hero__title-line hero__title-line--highlight">
-                vender mucho más...
-                <span className="hero__title-glow"></span>
-              </span>
+        <div className="hero__content" ref={contentRef}>
+          {/* Título principal centrado */}
+          <div className="hero__header">
+            <h1 className="hero__main-title">
+              Tu empresa puede
+              <span className="hero__main-title-highlight">vender mucho más...</span>
             </h1>
-            <p className="hero__subtitle-hook">
+            <p className="hero__headline">
               Pero hoy probablemente nadie la está viendo.
             </p>
           </div>
 
-          {/* Subtítulos */}
-          <div className="hero__subtitle" ref={subtitleRef}>
-            <p className="hero__subtitle-text">
-              <span>
-                Si tu negocio es bueno pero en internet no genera consultas,
+          {/* Columnas de texto */}
+          <div className="hero__columns">
+            <div className="hero__column">
+              <div className="hero__column-icon">
+                <i className="fas fa-search-dollar"></i>
+              </div>
+              <p className="hero__column-text">
+                Si tu negocio es bueno pero en internet no genera consultas, 
                 ventas o clientes nuevos, no es un problema de tu producto…
-              </span>
-              <span className="hero__subtitle-emphasis">
+              </p>
+              <p className="hero__column-emphasis">
                 es un problema de cómo lo estás mostrando.
-              </span>
-            </p>
-            <p className="hero__subtitle-text">
-              Nosotros nos encargamos de que tu marca aparezca frente a personas
-              que <strong>YA están buscando</strong> lo que vos vendés.
-            </p>
+              </p>
+            </div>
+
+            <div className="hero__column">
+              <div className="hero__column-icon">
+                <i className="fas fa-bullseye"></i>
+              </div>
+              <p className="hero__column-text">
+                Nosotros nos encargamos de que tu marca aparezca frente a personas 
+                que <strong>YA están buscando</strong> lo que vos vendés.
+              </p>
+            </div>
           </div>
 
-          {/* Caja explicativa con 3D */}
+          {/* Caja explicativa */}
           <div className="hero__simple">
             <div className="hero__simple-shine"></div>
             <h3 className="hero__simple-title">Qué hacemos en simple</h3>
@@ -255,11 +220,13 @@ const Hero = () => {
             </p>
           </div>
 
-          {/* CTA mejorado */}
+          {/* CTA */}
           <div className="hero__cta" ref={ctaRef}>
             <a 
-              href="#contacto" 
+              href={getWhatsAppLink()} 
               className="hero__cta-button"
+              target="_blank"
+              rel="noopener noreferrer"
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
             >

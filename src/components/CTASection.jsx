@@ -76,6 +76,13 @@ const CTASection = () => {
     return () => ctx.revert()
   }, [])
 
+  // Función para generar el enlace de WhatsApp
+  const getWhatsAppLink = () => {
+    const message = "Quiero agendar una consultoria gratuita";
+    const encodedMessage = encodeURIComponent(message);
+    return `https://api.whatsapp.com/send/?phone=5493816671884&text=${encodedMessage}&type=phone_number&app_absent=0`;
+  };
+
   return (
     <section className="cta-section" id="cta-intermedia" ref={ctaRef}>
       <div className="cta-section__background">
@@ -108,7 +115,12 @@ const CTASection = () => {
             </p>
           </div>
 
-          <a href="#contacto" className="cta-section__button">
+          <a 
+            href={getWhatsAppLink()} 
+            className="cta-section__button"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <span className="cta-section__button-icon">
               <i className="fas fa-calendar-check"></i>
             </span>

@@ -1,60 +1,82 @@
-import React, { useEffect, useRef } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import './FinalCTA.css'
+import React, { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import LiquidEther from "./LiquidEther";
+import "./FinalCTA.css";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const FinalCTA = () => {
-  const ctaRef = useRef(null)
+  const ctaRef = useRef(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !ctaRef.current) return
+    if (typeof window === "undefined" || !ctaRef.current) return;
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        defaults: { ease: 'power3.out' },
+        defaults: { ease: "power3.out" },
         scrollTrigger: {
           trigger: ctaRef.current,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse',
-        }
-      })
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      });
 
       tl.fromTo(
-        '.final-cta__title',
+        ".final-cta__title",
         { opacity: 0, y: 60 },
-        { opacity: 1, y: 0, duration: 0.8 }
+        { opacity: 1, y: 0, duration: 0.8 },
       )
         .fromTo(
-          '.final-cta__text',
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 0.6, stagger: 0.2 },
-          '-=0.4'
+          ".final-cta__column",
+          { opacity: 0, y: 50, scale: 0.98 },
+          { opacity: 1, y: 0, scale: 1, duration: 1, stagger: 0.15 },
+          "-=0.4",
         )
         .fromTo(
-          '.final-cta__button',
+          ".final-cta__button",
           { opacity: 0, scale: 0.95 },
-          { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.7)' },
-          '-=0.3'
+          { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.7)" },
+          "-=0.3",
         )
         .fromTo(
-          '.final-cta__trust-item',
+          ".final-cta__trust-item",
           { opacity: 0, y: 20 },
           { opacity: 1, y: 0, duration: 0.4, stagger: 0.1 },
-          '-=0.2'
-        )
-    }, ctaRef)
+          "-=0.2",
+        );
+    }, ctaRef);
 
-    return () => ctx.revert()
-  }, [])
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section className="final-cta" id="contacto" ref={ctaRef}>
-      <div className="final-cta__background">
-        <div className="final-cta__gradient"></div>
-        <div className="final-cta__pattern"></div>
+      {/* LiquidEther Background */}
+      <div className="final-cta__liquid-background">
+        <LiquidEther
+          colors={["#F7931E", "#FF6B35", "#F7931E"]}
+          mouseForce={20}
+          cursorSize={100}
+          isViscous
+          viscous={30}
+          iterationsViscous={32}
+          iterationsPoisson={32}
+          resolution={0.5}
+          isBounce={false}
+          autoDemo
+          autoSpeed={0.5}
+          autoIntensity={2.2}
+          takeoverDuration={0.25}
+          autoResumeDelay={3000}
+          autoRampDuration={0.6}
+        />
       </div>
 
-      <div className="container-narrow">
+      {/* Overlay gradient para mejorar legibilidad */}
+      <div className="final-cta__overlay"></div>
+
+      <div className="container">
         <div className="final-cta__content">
           <h2 className="final-cta__title">
             Tu empresa puede crecer
@@ -63,20 +85,39 @@ const FinalCTA = () => {
             </span>
           </h2>
 
-          <div className="final-cta__body">
-            <p className="final-cta__text">
-              No necesitás entender marketing.
-              <br />
-              <strong>Necesitás un equipo que lo entienda por vos.</strong>
-            </p>
-            <p className="final-cta__text">
-              Mientras vos mejorás tu servicio, nosotros trabajamos para que
-              cada mes lleguen más clientes.
-            </p>
+          {/* Columnas de texto */}
+          <div className="final-cta__columns">
+            <div className="final-cta__column">
+              <div className="final-cta__column-icon">
+                <i className="fas fa-lightbulb"></i>
+              </div>
+              <p className="final-cta__column-text">
+                No necesitás entender marketing.
+              </p>
+              <p className="final-cta__column-emphasis">
+                Necesitás un equipo que lo entienda por vos.
+              </p>
+            </div>
+
+            <div className="final-cta__column">
+              <div className="final-cta__column-icon">
+                <i className="fas fa-rocket"></i>
+              </div>
+              <p className="final-cta__column-text">
+                Mientras vos mejorás tu servicio, nosotros trabajamos para que
+                cada mes lleguen más clientes.
+              </p>
+            </div>
           </div>
 
           <div className="final-cta__action">
-            <a href="https://calendly.com" className="final-cta__button" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://api.whatsapp.com/send/?phone=5493816671884&text=Quiero+agendar+una+consultoria+gratuita&type=phone_number&app_absent=0"
+              className="final-cta__button"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {" "}
               <span className="final-cta__button-icon">
                 <i className="fas fa-calendar-check"></i>
               </span>
@@ -85,8 +126,8 @@ const FinalCTA = () => {
                   Agendá tu consultoría gratuita ahora
                 </span>
                 <span className="final-cta__button-subtext">
-                  Descubrí qué está frenando el crecimiento de tu empresa y
-                  cómo solucionarlo
+                  Descubrí qué está frenando el crecimiento de tu empresa y cómo
+                  solucionarlo
                 </span>
               </span>
               <span className="final-cta__button-arrow">
@@ -114,7 +155,7 @@ const FinalCTA = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default FinalCTA
+export default FinalCTA;

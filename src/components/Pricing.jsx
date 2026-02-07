@@ -91,6 +91,7 @@ const Pricing = () => {
       ],
       cta: 'Empezar ahora',
       highlight: false,
+      whatsappMessage: 'Hola estoy interesado en el plan INICIO'
     },
     {
       name: 'CRECIMIENTO',
@@ -107,6 +108,7 @@ const Pricing = () => {
       tag: 'El plan más elegido por empresas que quieren crecer en serio',
       cta: 'Elegir Crecimiento',
       highlight: true,
+      whatsappMessage: 'Hola estoy interesado en el plan CRECIMIENTO'
     },
     {
       name: 'EXPANSIÓN',
@@ -121,8 +123,15 @@ const Pricing = () => {
       ],
       cta: 'Escalar ahora',
       highlight: false,
+      whatsappMessage: 'Hola estoy interesado en el plan EXPANSIÓN'
     },
   ]
+
+  // Función para generar el enlace de WhatsApp
+  const getWhatsAppLink = (message) => {
+    const encodedMessage = encodeURIComponent(message);
+    return `https://api.whatsapp.com/send/?phone=5493816671884&text=${encodedMessage}&type=phone_number&app_absent=0`;
+  };
 
   return (
     <section className="pricing" id="precios" ref={pricingRef}>
@@ -173,7 +182,12 @@ const Pricing = () => {
                 </div>
               )}
 
-              <a href="#contacto" className="pricing-card__cta">
+              <a 
+                href={getWhatsAppLink(plan.whatsappMessage)}
+                className="pricing-card__cta"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {plan.cta}
                 <i className="fas fa-arrow-right"></i>
               </a>
